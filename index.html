@@ -266,7 +266,7 @@ header.band.flyer::after{background:radial-gradient(ellipse at 80% 40%,#0000 40%
 .lineG2 h3 small{color:#141010;letter-spacing:.06em;font-size:13px}
 .lineG2 .legend,.lineG2 .stats{display:none}
 .recs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 46px;padding-right:56px}
-.rc{--c:#c8231b;--ink:#fff8ee;position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit}
+.rc{--c:#c8231b;--ink:#fff8ee;container-type:inline-size;position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit}
 .rc .disc{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,var(--c) 0 17%,#141010 17.5% 19%,#0000 19.5%),repeating-radial-gradient(circle,#1d1a19 0 1.5px,#0b0a0a 1.5px 4px);box-shadow:0 0 0 3px #141010;transition:translate .45s cubic-bezier(.3,.7,.2,1)}
 .rc .disc::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--c) var(--p),#14101022 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(closest-side,#0000 calc(100% - 6px),#000 calc(100% - 5px))}
 .rc .disc i{position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,#0000 35%,#ffffff1f 45%,#0000 55%)}
@@ -277,6 +277,7 @@ header.band.flyer::after{background:radial-gradient(ellipse at 80% 40%,#0000 40%
 .rc .slv em{font:800 14px Archivo,sans-serif;font-style:normal}
 .rc:nth-child(2){--c:#e8722a}.rc:nth-child(3){--c:#ffd23f;--ink:#141010}.rc:nth-child(4){--c:#141010}
 .rc:nth-child(4) .slv{box-shadow:5px 5px 0 #c8231b}
+.rc .slv{overflow:hidden;padding:7cqi 8cqi}.rc .slv b{font-size:14cqi;white-space:nowrap}.rc .slv small{font-size:min(11px,5.6cqi);letter-spacing:.1em;white-space:nowrap}.rc .slv em{font-size:min(14px,7.5cqi);white-space:nowrap}
 .rc .disc{translate:36% 0}
 @media(prefers-reduced-motion:no-preference){.rc .disc{animation:dspin 6s linear infinite}.rc.now .disc{animation-duration:1.8s}@keyframes dspin{from{rotate:0deg}to{rotate:360deg}}}
 .rc:hover .disc,.rc:focus-visible .disc{translate:46% 0}
@@ -315,7 +316,7 @@ header.band.flyer::after{background:radial-gradient(ellipse at 80% 40%,#0000 40%
 .phouse.hs{position:absolute;width:auto;height:.9em;left:1.7em;top:-.15em;transform:scaleX(1.22);transform-origin:50% 100%;filter:drop-shadow(.03em .03em 0 #141010);overflow:visible}
 .phouse.hs .bod{animation:none!important}
 .phouse.hs .win{animation:none!important;fill:#fff8ee!important}
-@media(max-width:620px){.tix{justify-content:center;gap:14px}.pass{width:min(46%,165px)}.pass b{font-size:21px}.rc .slv small{font-size:9px;letter-spacing:.08em}.rc .slv{padding:8px 10px}}
+@media(max-width:620px){.tix{justify-content:center;gap:14px}.pass{width:min(46%,165px)}.pass b{font-size:21px}}
 /* flyer body: carries the poster look below the header */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f3e9d2;--ink:#141010;--mut:#5a4a3a;--card:#fff8ee;--line:#1410102e;--red2:#a51b14}
 body{background:#f3e9d2 radial-gradient(#14101016 1px,#0000 1.4px) 0 0/7px 7px}
