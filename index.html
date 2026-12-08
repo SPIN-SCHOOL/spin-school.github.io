@@ -1019,7 +1019,7 @@ function plLoad(n){if(n<0||n>=PL.q.length)return;PL.i=n;const x=PL.q[n];
  $('plt').textContent=x.t;$('plm').textContent=x.m;$('ply').href=$('plerrA').href=YT(x.id);$('plerr').hidden=true;
  $('plp').disabled=n===0;$('pln').disabled=n===PL.q.length-1;$('pltx').value=S.n[x.id]||'';plSync(x.id);plQueue();
  if(PL.yt&&PL.yt.loadVideoById){PL.yt.loadVideoById(x.id);return}
- plApi().then(()=>{if(PL.yt){PL.yt.loadVideoById(PL.q[PL.i].id);return}
+ plApi().then(()=>{if($('lplay').hidden)return;if(PL.yt){PL.yt.loadVideoById(PL.q[PL.i].id);return}
   PL.yt=new YT.Player('plframe',{host:'https://www.youtube-nocookie.com',videoId:PL.q[PL.i].id,playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,origin:location.origin},
    events:{onStateChange:e=>{if(e.data===0){const c=PL.q[PL.i];plMark(c.id,true);if($('pla').checked&&PL.i<PL.q.length-1)plLoad(PL.i+1)}},
     onError:e=>{if(e.data!==5)$('plerr').hidden=false}}})})
@@ -1028,7 +1028,7 @@ function plOpen(id,el){const box=el.closest('section,#grid,.wrap')||document.bod
  box.querySelectorAll('a[href*="youtube.com/watch?v="]').forEach(a=>{const v=ytId(a.href);if(v&&!seen.has(v)){seen.add(v);q.push({id:v,...plInfo(v,a)})}});
  if(!seen.has(id))q.unshift({id,...plInfo(id,el)});
  PL.q=q;PL.src=el;$('lplay').hidden=false;document.body.classList.add('plon');plLoad(q.findIndex(x=>x.id===id));$('plx').focus()}
-function plClose(){$('lplay').hidden=true;document.body.classList.remove('plon');if(PL.yt&&PL.yt.stopVideo)PL.yt.stopVideo();else{const f=$('plframe');if(f&&f.tagName==='IFRAME')f.src='about:blank'}
+function plClose(){$('lplay').hidden=true;document.body.classList.remove('plon');if(PL.yt){try{PL.yt.destroy()}catch(e){}}PL.yt=null;const f=$('plframe');if(f)f.outerHTML='<div id="plframe"></div>';
  if(PL.src&&document.contains(PL.src))PL.src.focus()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="youtube.com/watch?v="]');if(!a||a.closest('#lplay')||!canEmbed()||e.metaKey||e.ctrlKey||e.shiftKey)return;const id=ytId(a.href);if(!id)return;e.preventDefault();plOpen(id,a)},true);
 $('plx').addEventListener('click',plClose);
