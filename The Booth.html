@@ -353,7 +353,7 @@ footer{background:#141010;color:#f3e9d2cc;margin-top:30px}footer a{color:#ffd23f
       <label class="chk"><input type="checkbox" id="blind" checked> Blind mode: hide the score until the mix ends</label>
       <details id="footDet">
         <summary>Crowd footage <span id="footCount" class="small"></span></summary>
-        <p class="small">Each venue comes with real crowd clips from Pexels (free to use, filmed by real videographers, no AI footage), streamed when you open The Booth from your computer. To swap in your own, add three short looping clips of real people filmed at this kind of venue: calm, vibing and going off. The Booth cuts between them as your mix's energy changes and keeps them in this browser, so you add them once per venue. Good searches: <b id="footTerms"></b>.</p>
+        <p class="small">Each venue comes with real crowd clips from Pexels (free to use, filmed by real videographers, no AI footage), streamed when you open The Booth from your Desktop or from spin-school.github.io (not inside Claude). To swap in your own, add three short looping clips of real people filmed at this kind of venue: calm, vibing and going off. The Booth cuts between them as your mix's energy changes and keeps them in this browser, so you add them once per venue. Good searches: <b id="footTerms"></b>.</p>
         <div class="foot">
           <label>Calm<input type="file" accept="video/*" data-lvl="0"></label>
           <label>Vibing<input type="file" accept="video/*" data-lvl="1"></label>
@@ -377,7 +377,7 @@ footer{background:#141010;color:#f3e9d2cc;margin-top:30px}footer a{color:#ffd23f
       <div class="read"><div class="g"><div><b id="rBpm">--</b><span>BPM</span></div><div><b id="rKey">--</b><span>Key</span></div><div><b id="rTrk">1</b><span>Track</span></div><div><b id="rGrade">--</b><span>Grade</span></div></div></div>
       <div class="judge" id="judge"></div>
       <div class="feed" id="feed"></div>
-      <div id="prevTag" style="position:absolute;right:16px;bottom:12px;font-size:12px;background:#000a;padding:4px 10px;border-radius:99px;opacity:.8">Drawn preview crowd. Open The Booth from your computer for real crowd video.</div>
+      <div id="prevTag" style="position:absolute;right:16px;bottom:12px;font-size:12px;background:#000a;padding:4px 10px;border-radius:99px;opacity:.8">Drawn preview crowd. Open The Booth from your Desktop or spin-school.github.io for real crowd video.</div>
       <div class="big" id="bigPlay"><button>Step into the booth ▶</button></div>
     </div>
   </div>
@@ -805,7 +805,7 @@ const DB=new Promise(res=>{try{const r=indexedDB.open('booth-footage',1);r.onupg
 async function dbDo(mode,fn){const d=await DB;if(!d)return null;return new Promise(res=>{const tx=d.transaction('clips',mode),q=fn(tx.objectStore('clips'));q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}
 function setVid(lvl,blob){const old=st.vids[lvl];if(old){old.pause();old.remove();if(old.src.startsWith('blob:'))URL.revokeObjectURL(old.src)}if(!blob){st.vids[lvl]=null;return}const v=document.createElement('video');v.preload='auto';v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('autoplay','');v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0';$('#vidLayer').appendChild(v);v.onerror=()=>{if(st.vids[lvl]===v){st.vids[lvl]=null;footCount()}};v.onloadeddata=footCount;v.src=typeof blob==='string'?blob:URL.createObjectURL(blob);v.mine=typeof blob!=='string';v.muted=true;v.loop=true;v.playsInline=true;v.play().catch(()=>{});st.vids[lvl]=v}
 async function loadFootage(){const venue=st.venue;$('#footTerms').innerHTML=VENUES[venue].terms;for(let i=0;i<3;i++){const b=await dbDo('readonly',s=>s.get(venue+':'+i));if(venue!==st.venue)return;setVid(i,b||PX+STOCK[venue][i])}footCount()}
-function footCount(){const ready=st.vids.filter(v=>v&&v.videoWidth).length,mine=st.vids.filter(v=>v&&v.mine).length;$('#prevTag').style.display=ready?'none':'';$('#vidLayer').style.display=ready?'':'none';$('#footCount').textContent=mine?`(${mine} of 3 are your own clips)`:ready?'(using real Pexels clips)':'(drawn preview: real clips load when you open The Booth from your computer)'}
+function footCount(){const ready=st.vids.filter(v=>v&&v.videoWidth).length,mine=st.vids.filter(v=>v&&v.mine).length;$('#prevTag').style.display=ready?'none':'';$('#vidLayer').style.display=ready?'':'none';$('#footCount').textContent=mine?`(${mine} of 3 are your own clips)`:ready?'(using real Pexels clips)':'(drawn preview: real clips load from your Desktop copy or spin-school.github.io)'}
 document.querySelectorAll('.foot input').forEach(inp=>inp.addEventListener('change',async()=>{const f=inp.files[0];if(!f)return;const lvl=+inp.dataset.lvl;setVid(lvl,f);footCount();await dbDo('readwrite',s=>s.put(f,st.venue+':'+lvl));inp.value=''}));
 $('#footClear').onclick=async()=>{for(let i=0;i<3;i++){await dbDo('readwrite',s=>s.delete(st.venue+':'+i))}loadFootage()};
 loadFootage();
